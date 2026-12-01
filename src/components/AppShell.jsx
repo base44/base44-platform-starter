@@ -28,6 +28,7 @@ import { LogOut, Menu as MenuIcon, Sparkles, X } from "lucide-react";
 
 import dynamic from "next/dynamic";
 
+import AssistantLauncher from "@/components/AssistantLauncher";
 import SunnyLogo from "@/components/SunnyLogo";
 import { BuilderPanelContext } from "@/components/BuilderPanelContext";
 import {
@@ -335,6 +336,8 @@ export default function AppShell({ children }) {
           }}
         />
       )}
+
+      <AssistantLauncher hidden={builderOpen} />
     </div>
     </BuilderPanelContext.Provider>
   );
