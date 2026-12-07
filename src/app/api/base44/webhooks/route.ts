@@ -7,7 +7,7 @@
  * ~27h) and enough failures auto-pause the endpoint. The SDK's handler picks
  * them: 400 for a delivery that fails verification, 500 for missing keys or a
  * handler that threw, 204 otherwise, including event types with no handler. It
- * answers the `webhook.test.v1` activation probe itself, after verifying it.
+ * answers the activation probe (`webhook.test.v1` or `webhook.test.v2`) itself, after verifying it.
  */
 
 import { WebhookVerificationError } from "@base44/platform/server";

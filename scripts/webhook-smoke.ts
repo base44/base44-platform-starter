@@ -177,19 +177,25 @@ async function main() {
     BODY.replace("app.created", "app.deleted"),
     signedHeaders(),
   );
-  const PROBE = JSON.stringify({
-    specversion: "1.0",
-    id: "evt_probe",
-    type: "webhook.test.v1",
-    data: { endpoint_id: "whe_smoke", workspace_id: orgId(), sent_at: new Date().toISOString(), challenge: "chl_smoke" },
-  });
-  await status(
-    "the activation probe echoes its challenge",
-    200,
-    PROBE,
-    signedHeaders({ id: "evt_probe", body: PROBE }),
-    async (res) => (await res.json()).challenge === "chl_smoke",
-  );
+  const probes = {
+    "webhook.test.v1": { workspace_id: orgId() },
+    "webhook.test.v2": { tenant: { type: "workspace", id: orgId() } },
+  };
+  for (const [type, owner] of Object.entries(probes)) {
+    const PROBE = JSON.stringify({
+      specversion: "1.0",
+      id: "evt_probe",
+      type,
+      data: { endpoint_id: "whe_smoke", ...owner, sent_at: new Date().toISOString(), challenge: "chl_smoke" },
+    });
+    await status(
+      `the ${type} activation probe echoes its challenge`,
+      200,
+      PROBE,
+      signedHeaders({ id: "evt_probe", body: PROBE }),
+      async (res) => (await res.json()).challenge === "chl_smoke",
+    );
+  }
 
   // A key truncated by a copy-paste must fail loudly. Silently verifying
   // nothing would look exactly like every event being forged.
